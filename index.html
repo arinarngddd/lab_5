@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор стоимости заказа</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            background-color: rgba(233, 211, 190, 0.82);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+        }
+        
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #bd92b7;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #8a7068;
+            color: #000000;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        button:hover {
+            background-color: #8b8b8b;
+        }
+        
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: rgba(246, 242, 255, 0.87);
+            border-radius: 4px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #4d4d4d;
+        }
+        
+        .error {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #ffebee;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 16px;
+            color: #c62828;
+        }
+    </style>
+    <script src="calculator.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Калькулятор стоимости блюд</h1>
+        
+        <form id="orderForm">
+            <div class="form-group">
+                <label for="quantity">Количество порций:</label>
+                <input type="text" id="quantity" name="quantity" placeholder="Введите количество">
+            </div>
+            
+            <div class="form-group">
+                <label for="product">Выберите товар:</label>
+                <select id="product" name="product">
+                    <option value="laptop">луковый угар - 250р.</option>
+                    <option value="phone">суп из бычков - 400р.</option>
+                    <option value="tablet">пирог с рыбьими потрошками - 150р.</option>
+                    <option value="monitor">желе из свинных копытц с вишней - 200р.</option>
+                </select>
+            </div>
+            
+            <button type="submit" id="calculateBtn">Рассчитать стоимость</button>
+        </form>
+        
+        <div id="error" class="error" style="display: none;"></div>
+        <div id="result" style="display: none;"></div>
+    </div>
+</body>
+</html>
